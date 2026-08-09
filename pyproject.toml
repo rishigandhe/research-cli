@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-cli"
+version = "0.1.0"
+description = "CLI research agent: web search, grounded evidence, detailed cited brief"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ddgs>=9.0.0",
+    "httpx>=0.27.0",
+    "openai>=1.40.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",
+    "trafilatura>=1.12.0",
+    "typer>=0.12.0",
+]
+
+[project.scripts]
+research-cli = "research_cli.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["research_cli*"]
